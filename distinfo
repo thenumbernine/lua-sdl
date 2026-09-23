@@ -2,18 +2,20 @@
 -- generated with dist/build-distinfo.rua --
 --------------------------------------------
 
+-- tired of shipping both sdl2 and sdl3 when only one is needed, and it's not going back to sdl2 any time soon...
+--local sdlVer = 2
+local sdlVer = 3
+
 name = "sdl"
-git = "https://github.com/thenumbernine/lua-sdl"
+git = "https://github.com/thenumbernine/lua-sdl.git"
 
 files = {
 	"README.md",
 	"app.lua",
-	"app2.lua",
-	"app3.lua",
+	"app"..sdlVer..".lua",
 	"assert.lua",
 	"distinfo",
-	"ffi/sdl2.lua",
-	"ffi/sdl3.lua",
+	"ffi/sdl"..sdlVer..".lua",
 	"ffi/sdl_image.lua",
 	"ffi/sdl_mixer.lua",
 	"mouse.lua",
@@ -28,21 +30,19 @@ files = {
 }
 if targetOS == "Linux" and targetArch == "x64" then
 	table.append(files, {
-		"bin/Linux/x64/libSDL2.so",
-		"bin/Linux/x64/libSDL3.so",
+		"bin/Linux/x64/libSDL"..sdlVer..".so",
 	})
 end
 if targetOS == "OSX" and targetArch == "x64" then
 	table.append(files, {
-		"bin/OSX/x64/libSDL2.dylib",
+		"bin/OSX/x64/libSDL"..sdlVer..".dylib",
 	})
 end
 if targetOS == "Windows" and targetArch == "x64" then
 	table.append(files, {
-		"bin/Windows/x64/SDL2.dll",
-		"bin/Windows/x64/SDL3.dll",
-		"bin/Windows/x64/SDL3.exp",
-		"bin/Windows/x64/SDL3.lib",
+		"bin/Windows/x64/SDL"..sdlVer..".dll",
+		"bin/Windows/x64/SDL"..sdlVer..".exp",
+		"bin/Windows/x64/SDL"..sdlVer..".lib",
 	})
 end
 deps = {
