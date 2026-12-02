@@ -1,6 +1,6 @@
-## SDL App foundation class
+[![BuyMeACoffee](https://img.shields.io/badge/BuyMeA-Coffee-tan.svg)](https://buymeacoffee.com/thenumbernine)<br>
 
-[![Donate via Stripe](https://img.shields.io/badge/Donate-Stripe-green.svg)](https://buy.stripe.com/00gbJZ0OdcNs9zi288)<br>
+## SDL App foundation class
 
 # Usage
 
@@ -17,7 +17,7 @@ This will override the following packages:
 From there, SDL library search path can be configured and overridden on a per-architecture and per-OS basis.
 See the `ffi/load.lua` section in the [lua ffi bindings](https://github.com/thenumbernine/lua-ffi-bindings) project for more on this.
 
-`require 'sdl.app'` will load `app.lua`, which directs to `app3.lua`. 
+`require 'sdl.app'` will load `app.lua`, which directs to `app3.lua`.
 This is a Lua application class, for all deriving subclasses ([gl.app](https://github.com/thenumbernine/lua-gl), [vk.app](https://github.com/thenumbernine/lua-vk), [imgui.app](https://github.com/thenumbernine/lua-imgui), [wgpu.app](https://github.com/thenumbernine/lua-wgpu), etc).
 
 # Or if you want to require the library and application files directly:
