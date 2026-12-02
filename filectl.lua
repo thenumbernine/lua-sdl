@@ -1,12 +1,4 @@
-local ffi = require 'ffi'
-local path = require 'ext.path'
 local class = require 'ext.class'
-local sdl = require 'sdl'
-local sdlAssertNonNull = require 'sdl.assert'.nonnull
-
-
-local intptr_t = ffi.typeof'intptr_t'
-
 
 local OpenControl = class()
 local SaveControl = class()
@@ -16,14 +8,21 @@ local hasLiteThread, LiteThread = pcall(require, 'thread.lite')
 -- so if we can't find thread then don't allow SDL file open/save
 if not hasLiteThread then
 
-	function OpenControl:save() end
+	function OpenControl:show() end
 	function OpenControl:check() end
 
-	function SaveControl:save() end
+	function SaveControl:show() end
 	function SaveControl:check() end
 
 else
+	local ffi = require 'ffi'
+	local path = require 'ext.path'
+	local sdl = require 'sdl'
+	local sdlAssertNonNull = require 'sdl.assert'.nonnull
 	local Semaphore = require 'thread.semaphore'
+
+
+	local intptr_t = ffi.typeof'intptr_t'
 
 	--[[
 	args:
