@@ -18,6 +18,7 @@ files = {
 	"ffi/sdl"..sdlVer..".lua",
 	"ffi/sdl_image.lua",
 	"ffi/sdl_mixer.lua",
+	"filectl.lua",
 	"mouse.lua",
 	"sdl-dev-1.rockspec",
 	"sdl.lua",
