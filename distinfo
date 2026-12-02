@@ -51,6 +51,7 @@ deps = {
 	"ffi",
 	--"gl",	-- used by tests/
 	"stl",
+	--"thread",	-- used by sdl.filectl
 	"vec-ffi",
 }
 
