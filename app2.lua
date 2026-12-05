@@ -62,10 +62,7 @@ SDLApp.height = 480
 
 SDLApp.sdlInitFlags = sdl.SDL_INIT_VIDEO
 
-SDLApp.sdlCreateWindowFlags = bit.bor(
-	sdl.SDL_WINDOW_RESIZABLE,
-	sdl.SDL_WINDOW_SHOWN
-)
+SDLApp.sdlCreateWindowFlags = sdl.SDL_WINDOW_RESIZABLE | sdl.SDL_WINDOW_SHOWN
 
 function SDLApp:run()
 --DEBUG(@5):print'SDLApp:run begin'
@@ -121,12 +118,12 @@ function SDLApp:run()
 					end
 --]]
 				elseif eventPtr[0].type == sdl.SDL_KEYDOWN then
-					if ffi.os == 'Windows' and eventPtr[0].key.keysym.sym == sdl.SDLK_F4 and bit.band(eventPtr[0].key.keysym.mod, sdl.KMOD_ALT) ~= 0 then
+					if ffi.os == 'Windows' and eventPtr[0].key.keysym.sym == sdl.SDLK_F4 and eventPtr[0].key.keysym.mod & sdl.KMOD_ALT ~= 0 then
 --DEBUG(@5):print'calling self:requestExit()'
 						self:requestExit()
 						break
 					end
-					if ffi.os == 'OSX' and eventPtr[0].key.keysym.sym == sdl.SDLK_q and bit.band(eventPtr[0].key.keysym.mod, sdl.KMOD_GUI) ~= 0 then
+					if ffi.os == 'OSX' and eventPtr[0].key.keysym.sym == sdl.SDLK_q and eventPtr[0].key.keysym.mod & sdl.KMOD_GUI ~= 0 then
 --DEBUG(@5):print'calling self:requestExit()'
 						self:requestExit()
 						break
@@ -159,7 +156,7 @@ end
 
 function SDLApp:initWindow()
 --[[ screen
-		local screenFlags = bit.bor(sdl.SDL_DOUBLEBUF, sdl.SDL_RESIZABLE)
+		local screenFlags = sdl.SDL_DOUBLEBUF | sdl.SDL_RESIZABLE
 		local screen = sdl.SDL_SetVideoMode(self.width, self.height, 0, screenFlags)
 --]]
 -- [[ window

@@ -6,7 +6,7 @@ App.title = 'test'
 
 -- [[ SDL3 bug? If I don't create a GL window then it doesn't make a window at all....
 local gl = require 'gl'
-App.sdlCreateWindowFlags = bit.bor(App.sdlCreateWindowFlags, sdl.SDL_WINDOW_OPENGL)
+App.sdlCreateWindowFlags = App.sdlCreateWindowFlags | sdl.SDL_WINDOW_OPENGL
 function App:postUpdate()
 	sdl.SDL_GL_SwapWindow(self.window)
 end

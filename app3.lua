@@ -62,9 +62,7 @@ SDLApp.height = 480
 
 SDLApp.sdlInitFlags = sdl.SDL_INIT_VIDEO
 
-SDLApp.sdlCreateWindowFlags = bit.bor(
-	sdl.SDL_WINDOW_RESIZABLE
-)
+SDLApp.sdlCreateWindowFlags = sdl.SDL_WINDOW_RESIZABLE
 
 --[[ example A:
 local eventPtr = ffi.new('SDL_Event[1]')
@@ -126,7 +124,7 @@ function SDLApp:run()
 				elseif event.type == sdl.SDL_EVENT_KEY_DOWN then
 					if ffi.os == 'Windows'
 					and event.key.key == sdl.SDLK_F4
-					and bit.band(event.key.mod, sdl.SDL_KMOD_ALT) ~= 0
+					and event.key.mod & sdl.SDL_KMOD_ALT ~= 0
 					then
 --DEBUG(@5):print'calling self:requestExit()'
 						self:requestExit()
@@ -134,7 +132,7 @@ function SDLApp:run()
 					end
 					if ffi.os == 'OSX'
 					and event.key.key == sdl.SDLK_Q
-					and bit.band(event.key.mod, sdl.SDL_KMOD_GUI) ~= 0
+					and event.key.mod & sdl.SDL_KMOD_GUI ~= 0
 					then
 --DEBUG(@5):print'calling self:requestExit()'
 						self:requestExit()
@@ -168,7 +166,7 @@ end
 
 function SDLApp:initWindow()
 --[[ screen (proly SDL2 version)
-	local screenFlags = bit.bor(sdl.SDL_DOUBLEBUF, sdl.SDL_RESIZABLE)
+	local screenFlags = sdl.SDL_DOUBLEBUF | sdl.SDL_RESIZABLE
 	local screen = sdl.SDL_SetVideoMode(self.width, self.height, 0, screenFlags)
 --]]
 -- [[ window.  works in desktop GL.  fails in emscripten WebGL. works with desktop WebGPU Dawn.

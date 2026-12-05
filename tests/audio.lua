@@ -13,7 +13,7 @@ local SDL_AudioSpec = ffi.typeof'SDL_AudioSpec'
 local SDL_AudioSpec_1 = ffi.typeof'SDL_AudioSpec[1]'
 
 local App = SDLApp:subclass()
-App.sdlInitFlags = bit.bor(App.sdlInitFlags, sdl.SDL_INIT_AUDIO)
+App.sdlInitFlags = App.sdlInitFlags | sdl.SDL_INIT_AUDIO
 
 local fn = ...
 
