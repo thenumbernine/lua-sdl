@@ -78,90 +78,93 @@ local eventBuffer = vector('SDL_Event', 256)
 --]=]
 ---]]
 
+local function errhandler(err)
+	print(err)
+	print(debug.traceback())
+end
+
 function SDLApp:run()
 --DEBUG(@5):print'SDLApp:run begin'
 --DEBUG(@5):print'SDL_Init()...'
 	self.sdlAssert(sdl.SDL_Init(self.sdlInitFlags))
 
-	xpcall(function()
-
-		self:initWindow()
-		self:resize()
-
---DEBUG(@5):print'starting event loop...'
-		repeat
-			--[[ example A:
-			while sdl.SDL_PollEvent(eventPtr) do
-			--]]
-			-- [[ example B: is supposed to incur less overhead
---DEBUG(@5):print'SDL_PumpEvents()...'
-			sdl.SDL_PumpEvents()
---DEBUG(@5):print('SDL_PeepEvents', eventBuffer.v, #eventBuffer, sdl.SDL_GETEVENT, sdl.SDL_EVENT_FIRST, sdl.SDL_EVENT_LAST)
-			local numEvents = sdl.SDL_PeepEvents(eventBuffer.v, #eventBuffer, sdl.SDL_GETEVENT, sdl.SDL_EVENT_FIRST, sdl.SDL_EVENT_LAST)
---DEBUG(@5):print('numEvents =', numEvents)
-			for i=0,numEvents-1 do
-				local event = eventBuffer.v + i
-			--]]
----DEBUG(@5):print('event.type', eventPtr[0].type)
-				if event.type == sdl.SDL_EVENT_QUIT then
----DEBUG(@5):print'calling self:requestExit()'
-					self:requestExit()
---[[ screen
-				elseif event.type == sdl.SDL_VIDEORESIZE then
-					self.width = event.resize.w
-					self.height = event.resize.h
-					self.aspectRatio = self.width / self.height
-					self:resize()
---]]
--- [[ window
-				elseif event.type == sdl.SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED then
-					self.width = event.window.data1
-					self.height = event.window.data2
-					self.aspectRatio = self.width / self.height
---DEBUG(@5):print'calling self:resize()'
-					self:resize()
---]]
-				elseif event.type == sdl.SDL_EVENT_KEY_DOWN then
-					if ffi.os == 'Windows'
-					and event.key.key == sdl.SDLK_F4
-					and event.key.mod & sdl.SDL_KMOD_ALT ~= 0
-					then
---DEBUG(@5):print'calling self:requestExit()'
-						self:requestExit()
-						break
-					end
-					if ffi.os == 'OSX'
-					and event.key.key == sdl.SDLK_Q
-					and event.key.mod & sdl.SDL_KMOD_GUI ~= 0
-					then
---DEBUG(@5):print'calling self:requestExit()'
-						self:requestExit()
-						break
-					end
-				end
-				if self.event then
---DEBUG(@5):print'calling self:event()'
-					self:event(event)
-				end
-			end
-
---DEBUG(@5):print'calling self:update()'
-			self:update()
-
-			-- separate update call here to ensure it runs last
-			-- yeah this is just for GLApp or anyone else who needs to call some form of swap/flush
---DEBUG(@5):print'calling self:postUpdate()'
-			self:postUpdate()
-
-		until self.done
-	end, function(err)
-		print(err)
-		print(debug.traceback())
-	end)
+	xpcall(self.updateLoop, errhandler, self)
 
 --DEBUG(@5):print'done, calling self:exit()'
 	self:exit()
 --DEBUG(@5):print'SDLApp:run done'
+end
+
+function SDLApp:updateLoop()
+	self:initWindow()
+	self:resize()
+
+--DEBUG(@5):print'starting event loop...'
+	repeat
+		--[[ example A:
+		while sdl.SDL_PollEvent(eventPtr) do
+		--]]
+		-- [[ example B: is supposed to incur less overhead
+--DEBUG(@5):print'SDL_PumpEvents()...'
+		sdl.SDL_PumpEvents()
+--DEBUG(@5):print('SDL_PeepEvents', eventBuffer.v, #eventBuffer, sdl.SDL_GETEVENT, sdl.SDL_EVENT_FIRST, sdl.SDL_EVENT_LAST)
+		local numEvents = sdl.SDL_PeepEvents(eventBuffer.v, #eventBuffer, sdl.SDL_GETEVENT, sdl.SDL_EVENT_FIRST, sdl.SDL_EVENT_LAST)
+--DEBUG(@5):print('numEvents =', numEvents)
+		for i=0,numEvents-1 do
+			local event = eventBuffer.v + i
+		--]]
+---DEBUG(@5):print('event.type', eventPtr[0].type)
+			if event.type == sdl.SDL_EVENT_QUIT then
+---DEBUG(@5):print'calling self:requestExit()'
+				self:requestExit()
+--[[ screen
+			elseif event.type == sdl.SDL_VIDEORESIZE then
+				self.width = event.resize.w
+				self.height = event.resize.h
+				self.aspectRatio = self.width / self.height
+				self:resize()
+--]]
+-- [[ window
+			elseif event.type == sdl.SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED then
+				self.width = event.window.data1
+				self.height = event.window.data2
+				self.aspectRatio = self.width / self.height
+--DEBUG(@5):print'calling self:resize()'
+				self:resize()
+--]]
+			elseif event.type == sdl.SDL_EVENT_KEY_DOWN then
+				if ffi.os == 'Windows'
+				and event.key.key == sdl.SDLK_F4
+				and event.key.mod & sdl.SDL_KMOD_ALT ~= 0
+				then
+--DEBUG(@5):print'calling self:requestExit()'
+					self:requestExit()
+					break
+				end
+				if ffi.os == 'OSX'
+				and event.key.key == sdl.SDLK_Q
+				and event.key.mod & sdl.SDL_KMOD_GUI ~= 0
+				then
+--DEBUG(@5):print'calling self:requestExit()'
+					self:requestExit()
+					break
+				end
+			end
+			if self.event then
+--DEBUG(@5):print'calling self:event()'
+				self:event(event)
+			end
+		end
+
+--DEBUG(@5):print'calling self:update()'
+		self:update()
+
+		-- separate update call here to ensure it runs last
+		-- yeah this is just for GLApp or anyone else who needs to call some form of swap/flush
+--DEBUG(@5):print'calling self:postUpdate()'
+		self:postUpdate()
+
+	until self.done
 end
 
 function SDLApp:initWindow()
